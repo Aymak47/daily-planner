@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <meta charset="utf-8">
+    <title> My Daily Planner with Evo Calendar </title>
+
+    <link 
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/evo-calendar@1.1.3/evo-calendar/css/evo-calendar.min.css"
+    />
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/evo-calendar@1.1.3/evo-calendar/js/evo-calendar.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+
+  $('#calendar').evoCalendar({
+    theme: 'Midnight Blue',
+    todayHighlight: true,
+    sidebarToggler: true,
+    calendarEvents: []
+  });
+
+  $('#calendar').on('selectDate', function (event, newDate) {
+
+    $('#planner').show();
+    $('#planner-date').text('Tasks for: ' + newDate);
+
+    const key = 'planner-' + newDate;
+    $('#planner-text').val(localStorage.getItem(key) || '');
+
+    $('#save-btn').off('click').on('click', function () {
+      const text = $('#planner-text').val();
+      localStorage.setItem(key, text);
+      alert('Tasks saved for ' + newDate);
+    });
+
+  });
+
+});
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+         }
+
+        #planner {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background: #fff;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+    button {
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    
+
+         #planner textarea {
+          width: 100%;
+          height: 100px;
+         }
+        </style>
+      </head>
+      <body>
+
+      
+        <h1> My Calendar + Planner</h1>
+
+        <div id="calendar"></div>
+        <div id="planner" style="display: none;">
+            <h3 id="planner-date"></h3>
+            <textarea id="planner-text" placeholder="Write your tasks..."></textarea><br>
+            <button id="save-btn">Save</button>
+
+          </div>
+          
+          
+          <script>
+            $(document).ready(function () {
+
+            $('#calendar').evoCalendar()
+
+            },
+           {
+            theme: 'Midnight Blue',
+            todayHighlight: true,
+            sidebarToggler: true,
+            calendarEvents: []
+           });
+
+           ('#calendar').on('selectDate', function(event, newDate, oldDate) {
+
+             console.log('Date clicked:', newDate);
+
+             ('#planner').show();
+             ('#planner-date').text('Tasks for: ' + newDate);
+
+             const key = 'planner-' + newDate;
+             ('#planner-text').val(localStorage.getItem(key) || '');
+
+             ('save-btn').off('click').on('click', function() {
+
+                const text = ('#planner-text').val();
+                localStorage.setItem(key, text);
+                alert('Tasks saved for ' + newDate);
+              });
+            });
+          </script>
+
+      <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+      
+
+
+
+
+       </html>   
+          
+
+
+
+  
